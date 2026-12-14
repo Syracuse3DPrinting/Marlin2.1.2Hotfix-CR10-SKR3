@@ -5,7 +5,7 @@ CR10-V2 Configuration Files
 
 Modifications use "//DM"
 
-Motherboard: SKR3 V3 STM32H273VG Version. 
+Motherboard: SKR3 V3 STM32H723VG Version. 
 Note there are two versions of this board.
 
 Hotend: H2 V2S Lite High Flow

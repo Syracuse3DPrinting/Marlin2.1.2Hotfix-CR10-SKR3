@@ -15,6 +15,22 @@
 Additional documentation can be found at the [Marlin Home Page](https://marlinfw.org/).
 Please test this firmware and let us know if it misbehaves in any way. Volunteers are standing by!
 
+## About this fork
+
+This is Marlin 2.1.2 from the upstream `2.1.x` branch as it stood in April 2023 (upstream commit `2399a24`), configured for one printer: a Creality CR-10 V2 fitted with a BigTreeTech SKR 3 board. It is shared for reference. Check every setting against your own hardware before you flash it.
+
+* **Board:** the SKR 3 is sold with either an STM32H743 or an STM32H723 processor. This build is for the STM32H723VG only.
+* **Configuration:** `Marlin/Configuration.h` and `Marlin/Configuration_adv.h`, starting from the Creality CR-10 V2 example. Changes are marked `//DM`, and `Marlin Modifications.txt` lists them.
+* **Source change:** `Marlin/src/gcode/feature/pause/M600.cpp` no longer unloads filament during `M600`, so the `U` parameter is ignored. Unload with `M702` or from the menu.
+* **Reference copies:** the `.old` files beside the three changed files are the unmodified upstream versions.
+* **Version reported:** the firmware still identifies itself as 2.1.2 dated 2022-12-17, although it includes the later fixes from the `2.1.x` branch.
+
+### Building and flashing
+
+1. Install [PlatformIO](https://platformio.org/install), or Visual Studio Code with the PlatformIO IDE extension.
+2. Run `pio run` in this folder. The default environment is `STM32H723Vx_btt`. The build downloads release 2.2.0 of the STM32 Arduino core from GitHub, because the PlatformIO registry no longer carries that version. It takes the place of any other `framework-arduinoststm32` in your PlatformIO packages folder; PlatformIO fetches the other version again when another project asks for it.
+3. Copy `.pio/build/STM32H723Vx_btt/firmware.bin` to a FAT32 microSD card as `firmware.bin`, put the card in the board and power it on. The bootloader renames the file to `FIRMWARE.CUR` once it has flashed.
+
 ## Marlin 2.1
 
 * Marlin 2.1.2 with Hot Fixes

@@ -1,7 +1,7 @@
 /**
 * Modifications made to Marlin before compiling.
 * Note this list is only provided for reference and may not be complete. 
-* Please see full modified version of marlin here: https://github.com/dmarafino/Marlin2.1.2Hotfix-CR10-SKR3
+* Please see full modified version of marlin here: https://github.com/Syracuse3DPrinting/Marlin2.1.2Hotfix-CR10-SKR3
 *
 * Marlin 2.1.2 with Bug Fixes
 * SKR3 v3 (STM32H723VG) w/TMC2209
