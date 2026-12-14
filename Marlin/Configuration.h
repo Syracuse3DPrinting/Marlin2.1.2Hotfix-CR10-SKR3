@@ -29,7 +29,7 @@
 // With BL Touch & OE Filament Runout Sensor mounted to hotend assembly
 // Added support for S-Curve, Linear Advance, Remaining time etc
 // 5.9.23 Disabled S-Curve Acceleration. Enabled Classic Jerk. Set motor current for E0 to 800
-// Added calibrated Linear Advance (0.2)
+// Added calibrated Linear Advance (0.02)
 // Changed filament runout to not remove filament
 // Modified M600.cpp to set unload_length to 0
 
@@ -1806,7 +1806,7 @@
 #if ENABLED(FILAMENT_RUNOUT_SENSOR)
   #define FIL_RUNOUT_ENABLED_DEFAULT true // Enable the sensor on startup. Override with M412 followed by M500.
   #define NUM_RUNOUT_SENSORS   1          // Number of sensors, up to one per extruder. Define a FIL_RUNOUT#_PIN for each.
-  #define FIL_RUNOUT_PIN 2 // Creality CR-10 V2 stock sensor
+  // FIL_RUNOUT_PIN comes from the SKR 3 pins file: PC2, the E0DET connector.
 
   #define FIL_RUNOUT_STATE     LOW        // Pin state indicating that filament is NOT present.
   #define FIL_RUNOUT_PULLUP               // Use internal pullup for filament runout pins.
