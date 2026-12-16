@@ -31,6 +31,16 @@ This is Marlin 2.1.2 from the upstream `2.1.x` branch as it stood in April 2023 
 2. Run `pio run` in this folder. The default environment is `STM32H723Vx_btt`. The build downloads release 2.2.0 of the STM32 Arduino core from GitHub, because the PlatformIO registry no longer carries that version. It takes the place of any other `framework-arduinoststm32` in your PlatformIO packages folder; PlatformIO fetches the other version again when another project asks for it.
 3. Copy `.pio/build/STM32H723Vx_btt/firmware.bin` to a FAT32 microSD card as `firmware.bin`, put the card in the board and power it on. The bootloader renames the file to `FIRMWARE.CUR` once it has flashed.
 
+### Contributing to this fork
+
+After cloning, turn on the repository's git hooks once:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+The hooks check each commit message and push with `scripts/attribution-check.sh`, and the Attribution workflow runs the same check on GitHub. Commits use GitHub's noreply address as the author email.
+
 ## Marlin 2.1
 
 * Marlin 2.1.2 with Hot Fixes
